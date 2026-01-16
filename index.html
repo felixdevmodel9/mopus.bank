@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mopus Bank - Sicherheitscheck</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; overflow: hidden; }
+        
+        /* --- SZENE 1: DIE FALLE (Sieht echt aus) --- */
+        #trap-screen {
+            background-color: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.5s;
+        }
+
+        .logo { width: 250px; margin-bottom: 40px; }
+        
+        h1 { color: #333; font-size: 22px; margin-bottom: 10px; font-weight: normal; }
+        p { color: #666; font-size: 14px; margin-bottom: 30px; line-height: 1.5; max-width: 500px; }
+        
+        .box {
+            background: #f9f9f9;
+            border-left: 4px solid #cc0000;
+            padding: 15px;
+            width: 100%;
+            max-width: 400px;
+            text-align: left;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-trap {
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-trap:hover { background-color: #a00000; }
+
+        /* --- SZENE 2: DER PRANK (Bunt und lustig) --- */
+        #prank-screen {
+            display: none; /* Erstmal unsichtbar */
+            height: 100vh;
+            background: linear-gradient(45deg, #ff00cc, #333399);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .big-text {
+            font-size: 80px;
+            font-weight: 900;
+            text-shadow: 4px 4px 0px #000;
+            animation: bounce 1s infinite alternate;
+            margin: 0;
+        }
+
+        .sub-text {
+            font-size: 24px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .message {
+            margin-top: 40px;
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            max-width: 600px;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* --- KONFETTI CSS --- */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TEIL 1: DIE SERIÖSE BANKSEITE -->
+    <div id="trap-screen">
+        <img src="https://i.postimg.cc/XJTg5n83/02433f49-a382-4eef-b7ee-47ac0ee9079a.png" alt="Mopus Bank" class="logo">
+        
+        <h1>Sicherheitsüberprüfung erforderlich</h1>
+        <p>Um die Kontoeröffnung abzuschließen und die monatliche Gebühr von <strong>14,95 EUR</strong> zu autorisieren, bestätigen Sie bitte Ihre Identität.</p>
+
+        <div class="box">
+            <strong>Vorgang:</strong> Mopus Giro Premium<br>
+            <strong>Status:</strong> Ausstehende Bestätigung<br>
+            <strong>Referenz:</strong> DE-928-XA
+        </div>
+
+        <button class="btn-trap" onclick="triggerPrank()">Kostenpflichtig bestätigen</button>
+        
+        <p style="font-size: 11px; margin-top: 40px; color: #aaa;">
+            Mopus Bank AG | Frankfurt am Main | Sichere 256-Bit SSL Verbindung
+        </p>
+    </div>
+
+    <!-- TEIL 2: DIE AUFLÖSUNG -->
+    <div id="prank-screen">
+        <h1 class="big-text">IT'S A PRANK!</h1>
+        <div class="sub-text">😂 Hahaha, reingelegt! 😂</div>
+        
+        <div class="message">
+            <p><strong>Alles gut, Bro!</strong></p>
+            <p>Du hast kein Konto eröffnet und musst gar nichts bezahlen.</p>
+            <p>Das war die Rache für das Abschleppen gestern! 🚗💨</p>
+            <p>Liebe Grüße,<br>Dein "Bankberater"</p>
+        </div>
+    </div>
+
+    <script>
+        function triggerPrank() {
+            // 1. Bankseite ausblenden
+            document.getElementById('trap-screen').style.display = 'none';
+            
+            // 2. Prankseite einblenden
+            const prankScreen = document.getElementById('prank-screen');
+            prankScreen.style.display = 'flex';
+
+            // 3. Konfetti starten
+            startConfetti();
+        }
+
+        function startConfetti() {
+            const colors = ['#ff0', '#f00', '#0f0', '#00f', '#f0f', '#0ff'];
+            
+            // Erstelle 100 Konfetti-Schnipsel
+            for(let i = 0; i < 100; i++) {
+                const conf = document.createElement('div');
+                conf.classList.add('confetti');
+                
+                // Zufällige Position und Farbe
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Zufällige Dauer und Verzögerung
+                conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                conf.style.animationDelay = (Math.random() * 2) + 's';
+                
+                document.body.appendChild(conf);
+            }
+        }
+    </script>
+
+</body>
+</html>
