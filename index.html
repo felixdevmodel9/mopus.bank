@@ -3,173 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mopus Bank - Sicherheitscheck</title>
+    <title>Mopus Bank - Willkommen</title>
     <style>
-        body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; overflow: hidden; }
+        /* --- GRUNDEINSTELLUNGEN --- */
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; background-color: #ffffff; color: #333; height: 100vh; overflow-x: hidden; }
+
+        /* --- NAVIGATION (Bleibt immer sichtbar) --- */
+        .top-nav { background-color: #f2f2f2; padding: 8px 20px; text-align: right; font-size: 11px; color: #666; border-bottom: 1px solid #ddd; }
+        .top-nav span { margin-left: 15px; cursor: pointer; }
         
-        /* --- SZENE 1: DIE FALLE (Sieht echt aus) --- */
-        #trap-screen {
-            background-color: #ffffff;
-            height: 100vh;
+        .main-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-bottom: 3px solid #cc0000; background: white; position: relative; z-index: 100; }
+        .logo { height: 45px; }
+        .menu-items { display: flex; gap: 20px; font-weight: bold; font-size: 14px; color: #333; display: none; }
+        @media(min-width: 700px) { .menu-items { display: flex; } }
+        
+        .login-btn { background-color: #cc0000; color: white; padding: 8px 15px; border-radius: 3px; text-decoration: none; font-size: 13px; font-weight: bold; }
+
+        /* --- SCREEN 1: HOME (STARTSEITE) --- */
+        #screen-home { display: block; }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1565514020176-6c2235c8784b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
+            color: white;
             text-align: center;
-            padding: 20px;
-            transition: opacity 0.5s;
+        }
+        .hero-text h1 { font-size: 32px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-text p { font-size: 18px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+
+        .alert-box {
+            max-width: 800px;
+            margin: -30px auto 40px auto;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+            border-left: 5px solid #cc0000;
+            position: relative;
+            z-index: 2;
         }
 
-        .logo { width: 250px; margin-bottom: 40px; }
+        .alert-title { color: #cc0000; font-weight: bold; font-size: 16px; margin-bottom: 5px; display: flex; align-items: center; gap: 10px; }
+        .alert-msg { font-size: 14px; color: #555; margin-bottom: 15px; }
         
-        h1 { color: #333; font-size: 22px; margin-bottom: 10px; font-weight: normal; }
-        p { color: #666; font-size: 14px; margin-bottom: 30px; line-height: 1.5; max-width: 500px; }
+        .btn-action {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: 0.2s;
+        }
+        .btn-action:hover { background-color: #000; }
+
+        .features { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 20px; background-color: #f9f9f9; }
+        .feature-card { background: white; padding: 20px; width: 250px; border: 1px solid #ddd; text-align: center; }
+        .feature-icon { font-size: 30px; color: #cc0000; margin-bottom: 10px; }
+
+        /* --- SCREEN 2: CONFIRMATION (DIE FALLE) --- */
+        #screen-confirm { display: none; background-color: #f4f4f4; padding: 40px 20px; min-height: 80vh; }
+
+        .secure-container {
+            background: white;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 1px solid #eee;
+        }
         
-        .box {
-            background: #f9f9f9;
-            border-left: 4px solid #cc0000;
-            padding: 15px;
+        .info-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .info-table td { padding: 12px 0; border-bottom: 1px solid #eee; }
+        .info-table td:last-child { text-align: right; font-weight: bold; }
+        
+        .total-price { color: #cc0000; font-size: 18px !important; }
+
+        .btn-pay {
             width: 100%;
-            max-width: 400px;
-            text-align: left;
-            margin-bottom: 30px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .btn-trap {
             background-color: #cc0000;
             color: white;
             border: none;
-            padding: 15px 40px;
+            padding: 15px;
             font-size: 16px;
-            border-radius: 4px;
-            cursor: pointer;
             font-weight: bold;
-            transition: background 0.3s;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 3px;
         }
-        .btn-trap:hover { background-color: #a00000; }
+        .btn-pay:hover { background-color: #a00000; }
 
-        /* --- SZENE 2: DER PRANK (Bunt und lustig) --- */
-        #prank-screen {
-            display: none; /* Erstmal unsichtbar */
-            height: 100vh;
-            background: linear-gradient(45deg, #ff00cc, #333399);
+        /* --- SCREEN 3: PRANK (DAS ENDE) --- */
+        #screen-prank {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #8E2DE2, #4A00E0);
+            color: white;
+            z-index: 9999;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: white;
             text-align: center;
-            position: relative;
-            z-index: 10;
         }
+        
+        .prank-headline { font-size: 60px; font-weight: 900; animation: popUp 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); text-shadow: 4px 4px 0 #000; }
+        .prank-sub { font-size: 24px; margin-top: 20px; }
+        .message-box { background: rgba(0,0,0,0.4); padding: 30px; border-radius: 10px; margin-top: 40px; max-width: 90%; }
 
-        .big-text {
-            font-size: 80px;
-            font-weight: 900;
-            text-shadow: 4px 4px 0px #000;
-            animation: bounce 1s infinite alternate;
-            margin: 0;
-        }
+        @keyframes popUp { from { transform: scale(0); } to { transform: scale(1); } }
+        
+        .confetti { position: absolute; width: 10px; height: 10px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(700deg); } }
 
-        .sub-text {
-            font-size: 24px;
-            margin-top: 20px;
-            font-weight: bold;
-        }
+        /* Footer */
+        .site-footer { background: #333; color: #aaa; text-align: center; padding: 20px; font-size: 11px; margin-top: auto; }
 
-        .message {
-            margin-top: 40px;
-            background: rgba(255,255,255,0.2);
-            padding: 20px;
-            border-radius: 10px;
-            font-size: 18px;
-            max-width: 600px;
-        }
-
-        @keyframes bounce {
-            from { transform: scale(1); }
-            to { transform: scale(1.1); }
-        }
-
-        /* --- KONFETTI CSS --- */
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background-color: #f00;
-            animation: fall linear forwards;
-        }
-
-        @keyframes fall {
-            to { transform: translateY(100vh) rotate(720deg); }
-        }
     </style>
 </head>
 <body>
 
-    <!-- TEIL 1: DIE SERIÖSE BANKSEITE -->
-    <div id="trap-screen">
-        <img src="https://i.postimg.cc/XJTg5n83/02433f49-a382-4eef-b7ee-47ac0ee9079a.png" alt="Mopus Bank" class="logo">
-        
-        <h1>Sicherheitsüberprüfung erforderlich</h1>
-        <p>Um die Kontoeröffnung abzuschließen und die monatliche Gebühr von <strong>14,95 EUR</strong> zu autorisieren, bestätigen Sie bitte Ihre Identität.</p>
-
-        <div class="box">
-            <strong>Vorgang:</strong> Mopus Giro Premium<br>
-            <strong>Status:</strong> Ausstehende Bestätigung<br>
-            <strong>Referenz:</strong> DE-928-XA
+    <!-- Header (Ist auf Seite 1 und 2 sichtbar) -->
+    <div class="top-nav">
+        <span>Privatkunden</span>
+        <span>Firmenkunden</span>
+        <span>Kontakt</span>
+        <span>Notfall-Service</span>
+    </div>
+    <div class="main-header">
+        <img src="https://www.dropbox.com/scl/fi/qi6d51wiz80s55ck5sw0c/00a81624-596f-4f22-96b9-bd94893afc37.png?rlkey=gofu1vgivgz8cvbwj7qw7pwot&st=95b9rop8&raw=1" alt="Mopus Bank" class="logo">
+        <div class="menu-items">
+            <span>Konten</span>
+            <span>Karten</span>
+            <span>Kredite</span>
+            <span>Service</span>
         </div>
-
-        <button class="btn-trap" onclick="triggerPrank()">Kostenpflichtig bestätigen</button>
-        
-        <p style="font-size: 11px; margin-top: 40px; color: #aaa;">
-            Mopus Bank AG | Frankfurt am Main | Sichere 256-Bit SSL Verbindung
-        </p>
+        <a href="#" class="login-btn">🔒 Online-Banking</a>
     </div>
 
-    <!-- TEIL 2: DIE AUFLÖSUNG -->
-    <div id="prank-screen">
-        <h1 class="big-text">IT'S A PRANK!</h1>
-        <div class="sub-text">😂 Hahaha, reingelegt! 😂</div>
+    <!-- === SEITE 1: STARTSEITE === -->
+    <div id="screen-home">
         
-        <div class="message">
-            <p><strong>Alles gut, Bro!</strong></p>
-            <p>Du hast kein Konto eröffnet und musst gar nichts bezahlen.</p>
-            <p>Das war die Rache für das Abschleppen gestern! 🚗💨</p>
-            <p>Liebe Grüße,<br>Dein "Bankberater"</p>
+        <!-- Hero Bild -->
+        <div class="hero-section">
+            <div class="hero-text">
+                <h1>Willkommen bei der Mopus Bank</h1>
+                <p>Ihr Partner für eine sichere Zukunft.</p>
+            </div>
+        </div>
+
+        <!-- Die "Warnung" / Der Link zur Falle -->
+        <div class="alert-box">
+            <div class="alert-title">⚠️ Wichtiger Hinweis zu Ihrem Konto</div>
+            <p class="alert-msg">
+                Sehr geehrter Kunde, die Einrichtung Ihres <strong>Girokontos Premium</strong> erfordert eine letzte Bestätigung. 
+                Bitte schließen Sie den Vorgang ab, um Gebührenmahnungen zu vermeiden.
+            </p>
+            <div style="background: #fcfcfc; padding: 10px; border: 1px solid #eee; margin-bottom: 15px; font-size: 13px;">
+                <strong>Vorgang Nr:</strong> DE-921-X &bull; <strong>Status:</strong> Bestätigung ausstehend
+            </div>
+            <button class="btn-action" onclick="goToConfirm()">Jetzt Vorgang prüfen</button>
+        </div>
+
+        <!-- Fake Features -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Sicherheit</h3>
+                <p style="font-size: 13px; color: #666;">Modernste Verschlüsselung für Ihre Daten.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile App</h3>
+                <p style="font-size: 13px; color: #666;">Banking einfach und überall erledigen.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Kreditkarten</h3>
+                <p style="font-size: 13px; color: #666;">Weltweit gebührenfrei bezahlen.</p>
+            </div>
+        </div>
+
+        <div class="site-footer">
+            &copy; 2026 Mopus Bank AG Frankfurt &bull; Impressum &bull; Datenschutz
+        </div>
+    </div>
+
+    <!-- === SEITE 2: DIE FALLE (BESTÄTIGUNG) === -->
+    <div id="screen-confirm">
+        <div class="secure-container">
+            <h2 style="margin-top: 0; font-weight: normal; border-bottom: 1px solid #ddd; padding-bottom: 15px;">Bestellübersicht</h2>
+            
+            <p style="font-size: 14px; color: #555; line-height: 1.5;">
+                Bitte überprüfen Sie die Details Ihrer Buchung. Mit Klick auf den Button wird das SEPA-Lastschriftmandat unwiderruflich erteilt.
+            </p>
+
+            <table class="info-table">
+                <tr>
+                    <td>Produkt</td>
+                    <td>Mopus Giro Premium</td>
+                </tr>
+                <tr>
+                    <td>Laufzeit</td>
+                    <td>12 Monate</td>
+                </tr>
+                <tr>
+                    <td>Referenz</td>
+                    <td>DE-921-X-KB</td>
+                </tr>
+                <tr>
+                    <td>Monatliches Entgelt</td>
+                    <td class="total-price">14,95 EUR</td>
+                </tr>
+            </table>
+
+            <div style="background-color: #fff3cd; color: #856404; padding: 10px; font-size: 12px; border: 1px solid #ffeeba; margin-bottom: 20px;">
+                <strong>Hinweis:</strong> Der Betrag wird sofort fällig. Eine Rückerstattung ist aufgrund der sofortigen Leistungserbringung ausgeschlossen.
+            </div>
+
+            <button class="btn-pay" onclick="triggerPrank()">Zahlungspflichtig bestellen</button>
+            
+            <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #aaa;">
+                🔒 SSL-Verschlüsselte Übertragung
+            </div>
+        </div>
+        
+        <div class="site-footer" style="background: transparent; color: #999;">
+            Mopus Bank AG &bull; Transaktions-ID: 882910
+        </div>
+    </div>
+
+    <!-- === SEITE 3: DER PRANK === -->
+    <div id="screen-prank">
+        <h1 class="prank-headline">IT'S A PRANK!</h1>
+        <div class="prank-sub">😂 Hahaha, reingelegt! 😂</div>
+        
+        <div class="message-box">
+            <p style="font-size: 18px;"><strong>Chill mal, Bro!</strong></p>
+            <p>Du musst gar nichts bezahlen. Es gibt keine Mopus Bank.</p>
+            <p>Das war die Rache für das Abschleppen! 🚗💨</p>
+            <br>
+            <button onclick="location.reload()" style="background: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; color: #666;">Nochmal starten</button>
         </div>
     </div>
 
     <script>
-        function triggerPrank() {
-            // 1. Bankseite ausblenden
-            document.getElementById('trap-screen').style.display = 'none';
-            
-            // 2. Prankseite einblenden
-            const prankScreen = document.getElementById('prank-screen');
-            prankScreen.style.display = 'flex';
-
-            // 3. Konfetti starten
-            startConfetti();
+        // Funktion: Von Startseite zur Falle wechseln
+        function goToConfirm() {
+            window.scrollTo(0, 0); // Nach oben scrollen
+            document.getElementById('screen-home').style.display = 'none';
+            document.getElementById('screen-confirm').style.display = 'block';
         }
 
-        function startConfetti() {
-            const colors = ['#ff0', '#f00', '#0f0', '#00f', '#f0f', '#0ff'];
+        // Funktion: Prank auslösen
+        function triggerPrank() {
+            document.querySelector('.top-nav').style.display = 'none'; // Header ausblenden
+            document.querySelector('.main-header').style.display = 'none'; // Header ausblenden
             
-            // Erstelle 100 Konfetti-Schnipsel
-            for(let i = 0; i < 100; i++) {
+            document.getElementById('screen-confirm').style.display = 'none';
+            document.getElementById('screen-prank').style.display = 'flex';
+            
+            document.title = "REINGELEGT! 😂";
+            spawnConfetti();
+        }
+
+        // Konfetti Logik
+        function spawnConfetti() {
+            const colors = ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f'];
+            const container = document.getElementById('screen-prank');
+            
+            for(let i=0; i<150; i++) {
                 const conf = document.createElement('div');
                 conf.classList.add('confetti');
-                
-                // Zufällige Position und Farbe
                 conf.style.left = Math.random() * 100 + 'vw';
                 conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
                 
-                // Zufällige Dauer und Verzögerung
-                conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
-                conf.style.animationDelay = (Math.random() * 2) + 's';
+                if(Math.random() > 0.5) conf.style.borderRadius = '50%';
                 
-                document.body.appendChild(conf);
+                container.appendChild(conf);
             }
         }
     </script>
